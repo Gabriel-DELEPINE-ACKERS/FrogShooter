@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Vis-à-Vis</title>
+<meta name="claude:search" content="Vis-à-Vis, un jeu à deux téléphones posés face à face : deux grenouilles se crachent des graines d'un écran à l'autre. Une personne crée une partie, l'autre entre le code à quatre lettres. Quatre modes, en versus ou en coopération, et un entraînement contre un robot. Mare turquoise, grenouilles jaune et rose.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0d5560">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vis-à-Vis">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Titan+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Terrain de jeu"></canvas>
+
+<main id="home" class="screen">
+  <claude-share></claude-share>
+  <h1>Vis-à-Vis</h1>
+  <canvas id="hero" aria-hidden="true"></canvas>
+  <p>Deux téléphones, tête contre tête. Ce que tu craches sort de ton écran et arrive chez l’autre.</p>
+  <button id="create" class="main">Créer une partie</button>
+  <form id="joinForm">
+    <input id="code" aria-label="Code de la partie" placeholder="Code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <button>Rejoindre</button>
+  </form>
+  <button id="solo" class="link">M’entraîner contre un robot</button>
+</main>
+
+<section id="wait" class="screen" hidden>
+  <h2 id="waitTitle"></h2>
+  <output id="bigCode"></output>
+  <div id="qr"></div>
+  <p id="waitText" role="status"></p>
+  <button id="share" hidden>Envoyer le lien</button>
+  <button class="link" data-home>Annuler</button>
+</section>
+
+<section id="lobby" class="screen" hidden>
+  <h2>Choisissez un mode</h2>
+  <p id="lobbyText"></p>
+  <div id="modes"></div>
+  <fieldset>
+    <legend>Mes commandes</legend>
+    <label><input type="radio" name="ctl" value="touch" id="ctlTouch" checked> Doigt</label>
+    <label><input type="radio" name="ctl" value="tilt" id="ctlTilt"> Inclinaison</label>
+  </fieldset>
+  <p id="ctlText" role="status"></p>
+  <button class="link" data-home>Quitter</button>
+</section>
+
+<div id="play" hidden>
+  <button id="quit" aria-label="Quitter la manche">Quitter</button>
+  <button id="mute" aria-label="Couper ou remettre le son">Son</button>
+  <button id="fire">Cracher</button>
+</div>
+
+<section id="end" class="screen veil" hidden>
+  <h2 id="endTitle"></h2>
+  <p id="endText"></p>
+  <button id="again" class="main">Rejouer</button>
+  <button id="other">Changer de mode</button>
+</section>
+
+<div id="notice" class="screen veil" role="status" hidden><h2 id="noticeText"></h2><button id="noticeQuit" class="link">Quitter la partie</button></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
